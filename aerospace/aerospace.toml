@@ -1,0 +1,217 @@
+# Reference: https://github.com/i3/i3/blob/next/etc/config
+
+# Start AeroSpace at login
+start-at-login = true
+
+after-startup-command = [
+    # JankyBorders has a built-in detection of already running process,
+    # so it won't be run twice on AeroSpace restart
+    # A color formatted as 0xAARRGGBB, where A is the alpha channel, R the red channel, G the green channel and B the blue channel. All constituents take a base 16 number, i.e. 0-F.
+    # Run Sketchybar together with AeroSpace
+    # sketchbar has a built-in detection of already running process,
+    # so it won't be run twice on AeroSpace restart
+    'exec-and-forget borders active_color=0xff666666 style="square" order=above hidpi="on" inactive_color=0xff333333 width=8',
+    'exec-and-forget sketchybar'
+]
+
+# Notify Sketchybar about workspace change
+exec-on-workspace-change = ['/bin/bash', '-c',
+    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+]
+
+# Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Possible values: tiles|accordion
+default-root-container-layout = 'tiles'
+
+# Possible values: horizontal|vertical|auto
+# 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
+#               tall monitor (anything higher than wide) gets vertical orientation
+default-root-container-orientation = 'auto'
+
+# Possible values: (qwerty|dvorak)
+# See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
+key-mapping.preset = 'qwerty'
+
+# Mouse follows focus when focused monitor changes
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[gaps]
+inner.horizontal = 16
+inner.vertical =   16
+outer.left =       16
+outer.bottom =     16
+outer.top =        42
+outer.right =      16
+
+
+[mode.main.binding]
+
+    # Disable "hide application" shortcuts
+    cmd-h = [] # Disable "hide application"
+    cmd-alt-h = [] # Disable "hide others"
+
+    cmd-ctrl-alt-shift-left     =   'focus --boundaries-action wrap-around-the-workspace left'
+    cmd-ctrl-alt-shift-down     =   'focus --boundaries-action wrap-around-the-workspace down'
+    cmd-ctrl-alt-shift-up       =   'focus --boundaries-action wrap-around-the-workspace up'
+    cmd-ctrl-alt-shift-right    =   'focus --boundaries-action wrap-around-the-workspace right'
+
+    ctrl-alt-left = 'move left'
+    ctrl-alt-down = 'move down'
+    ctrl-alt-up = 'move up'
+    ctrl-alt-right = 'move right'
+
+    cmd-j = 'layout horizontal vertical'
+    alt-f = 'fullscreen'
+
+    cmd-1 = 'workspace 1'
+    cmd-2 = 'workspace 2'
+    cmd-3 = 'workspace 3'
+    cmd-4 = 'workspace 4'
+    cmd-5 = 'workspace 5'
+    cmd-6 = 'workspace 6'
+    cmd-7 = 'workspace 7'
+    cmd-8 = 'workspace 8'
+    cmd-9 = 'workspace 9'
+
+    cmd-pageUp = ['workspace prev']
+    cmd-pageDown = ['workspace next']
+
+    cmd-home = ['workspace 1']
+    cmd-end = ['workspace 9']
+
+    cmd-shift-1 = 'move-node-to-workspace 1'
+    cmd-shift-2 = 'move-node-to-workspace 2'
+    cmd-shift-3 = 'move-node-to-workspace 3'
+    cmd-shift-4 = 'move-node-to-workspace 4'
+    cmd-shift-5 = 'move-node-to-workspace 5'
+    cmd-shift-6 = 'move-node-to-workspace 6'
+    cmd-shift-7 = 'move-node-to-workspace 7'
+    cmd-shift-8 = 'move-node-to-workspace 8'
+    cmd-shift-9 = 'move-node-to-workspace 9'
+
+    alt-shift-c = 'reload-config'
+
+    # Reset view to default split
+    cmd-ctrl-alt-shift-d = 'flatten-workspace-tree'
+
+    # Floating window
+    cmd-ctrl-alt-shift-f = 'layout floating tiling'
+
+    # Modes
+    cmd-ctrl-alt-shift-m = 'mode merge'
+    cmd-ctrl-alt-shift-w = 'mode workspace'
+    cmd-ctrl-alt-shift-r = 'mode resize'
+
+
+[mode.merge.binding]
+    space = 'mode main'
+    esc = 'mode main'
+
+    left = ['join-with left', 'mode main']
+    down = ['join-with down', 'mode main']
+    up = ['join-with up', 'mode main']
+    right = ['join-with right', 'mode main']
+
+
+[mode.resize.binding]
+    space = 'mode main'
+    esc = 'mode main'
+
+    left = ['resize width -16']
+    down = ['resize height -16']
+    up = ['resize height +16']
+    right = ['resize width +16']
+
+    shift-left = ['resize width -64']
+    shift-down = ['resize height -64']
+    shift-up = ['resize height +64']
+    shift-right = ['resize width +64']
+
+
+[mode.workspace.binding]
+    space = 'mode main'
+    esc = 'mode main'
+
+    left = ['workspace prev', 'move-mouse window-force-center']
+    right = ['workspace next', 'move-mouse window-force-center']
+    up = ['focus-monitor prev', 'move-mouse window-force-center']
+    down = ['focus-monitor next', 'move-mouse window-force-center']
+    
+    shift-right = ['move-node-to-workspace next']
+    shift-left = ['move-node-to-workspace prev']
+    shift-up = ['move-node-to-monitor prev']
+    shift-down = ['move-node-to-monitor next']
+
+
+
+#
+# Application-specific configurations
+#
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Code - Insiders|Cursor|Simulator|Warp|Xcode|Sublime|iTerm|terminal|VSCode'
+run = ['layout tiling', 'move-node-to-workspace 3']
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = "move-node-to-workspace 1"
+
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Basecamp'
+run = ['layout tiling', 'move-node-to-workspace 6']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Hey|Mail'
+run = ['layout tiling', 'move-node-to-workspace 4']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Figma|Framer'
+run = ['layout tiling', 'move-node-to-workspace 2']
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = ['layout tiling', 'move-node-to-workspace 5']
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = ['layout tiling', 'move-node-to-workspace 5']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Obsidian|Notes'
+run = ['layout tiling', 'move-node-to-workspace 5']
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.AppStore'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.clock'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.FaceTime'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.pqrs.Karabiner-Elements.Settings'
+run = 'layout floating'
