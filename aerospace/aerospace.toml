@@ -146,10 +146,10 @@ outer.right =      16
     up = ['focus-monitor prev', 'move-mouse window-force-center']
     down = ['focus-monitor next', 'move-mouse window-force-center']
     
-    shift-right = ['move-node-to-workspace next']
-    shift-left = ['move-node-to-workspace prev']
-    shift-up = ['move-node-to-monitor prev']
-    shift-down = ['move-node-to-monitor next']
+    shift-right = ['move-node-to-workspace next --focus-follows-window']
+    shift-left = ['move-node-to-workspace prev --focus-follows-window']
+    shift-up = ['move-node-to-monitor prev --focus-follows-window']
+    shift-down = ['move-node-to-monitor next --focus-follows-window']
 
 
 
