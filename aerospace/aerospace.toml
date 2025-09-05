@@ -10,7 +10,7 @@ after-startup-command = [
     # Run Sketchybar together with AeroSpace
     # sketchbar has a built-in detection of already running process,
     # so it won't be run twice on AeroSpace restart
-    'exec-and-forget borders active_color=0xff666666 style="square" order=above hidpi="on" inactive_color=0xff333333 width=8',
+    'exec-and-forget borders active_color=0x66ffffff order=above hidpi="on" inactive_color=0x00ffffff width=1 style="round"',
     'exec-and-forget sketchybar'
 ]
 
@@ -53,15 +53,15 @@ outer.right =      16
     cmd-h = [] # Disable "hide application"
     cmd-alt-h = [] # Disable "hide others"
 
-    cmd-ctrl-alt-shift-left     =   'focus --boundaries-action wrap-around-the-workspace left'
-    cmd-ctrl-alt-shift-down     =   'focus --boundaries-action wrap-around-the-workspace down'
-    cmd-ctrl-alt-shift-up       =   'focus --boundaries-action wrap-around-the-workspace up'
-    cmd-ctrl-alt-shift-right    =   'focus --boundaries-action wrap-around-the-workspace right'
+    cmd-left     =   'focus --boundaries-action wrap-around-the-workspace left'
+    cmd-down     =   'focus --boundaries-action wrap-around-the-workspace down'
+    cmd-up       =   'focus --boundaries-action wrap-around-the-workspace up'
+    cmd-right    =   'focus --boundaries-action wrap-around-the-workspace right'
 
-    ctrl-alt-left = 'move left'
-    ctrl-alt-down = 'move down'
-    ctrl-alt-up = 'move up'
-    ctrl-alt-right = 'move right'
+    cmd-shift-left = 'move left'
+    cmd-shift-down = 'move down'
+    cmd-shift-up = 'move up'
+    cmd-shift-right = 'move right'
 
     cmd-j = 'layout horizontal vertical'
     alt-f = 'fullscreen'
