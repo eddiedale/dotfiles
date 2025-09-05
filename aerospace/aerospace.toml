@@ -63,6 +63,12 @@ outer.right =      16
     cmd-shift-up = 'move up'
     cmd-shift-right = 'move right'
 
+
+    cmd-equal = ['resize width +32']
+    cmd-minus = ['resize width -32']
+    cmd-shift-equal = ['resize height +32']
+    cmd-shift-minus = ['resize height -32']
+
     cmd-j = 'layout horizontal vertical'
     alt-f = 'fullscreen'
 
@@ -82,15 +88,15 @@ outer.right =      16
     cmd-home = ['workspace 1']
     cmd-end = ['workspace 9']
 
-    cmd-shift-1 = 'move-node-to-workspace 1'
-    cmd-shift-2 = 'move-node-to-workspace 2'
-    cmd-shift-3 = 'move-node-to-workspace 3'
-    cmd-shift-4 = 'move-node-to-workspace 4'
-    cmd-shift-5 = 'move-node-to-workspace 5'
-    cmd-shift-6 = 'move-node-to-workspace 6'
-    cmd-shift-7 = 'move-node-to-workspace 7'
-    cmd-shift-8 = 'move-node-to-workspace 8'
-    cmd-shift-9 = 'move-node-to-workspace 9'
+    cmd-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+    cmd-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+    cmd-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+    cmd-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+    cmd-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
+    cmd-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+    cmd-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+    cmd-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+    cmd-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
 
     alt-shift-c = 'reload-config'
 
